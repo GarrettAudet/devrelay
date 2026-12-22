@@ -1,0 +1,74 @@
+[
+  {
+    "own": 100,
+    "others": 0,
+    "history": {
+      "median_ms": 0.5104,
+      "p95_ms": 0.6925,
+      "approx_vm_steps": 1600
+    },
+    "planner": {
+      "median_ms": 1.0912,
+      "p95_ms": 1.5986,
+      "approx_vm_steps": 1600
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING PRIMARY KEY (learner=?)"
+    ]
+  },
+  {
+    "own": 1000,
+    "others": 0,
+    "history": {
+      "median_ms": 4.6488,
+      "p95_ms": 8.9829,
+      "approx_vm_steps": 16000
+    },
+    "planner": {
+      "median_ms": 4.956,
+      "p95_ms": 5.7002,
+      "approx_vm_steps": 16000
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING PRIMARY KEY (learner=?)"
+    ]
+  },
+  {
+    "own": 100,
+    "others": 19000,
+    "history": {
+      "median_ms": 0.4871,
+      "p95_ms": 0.5944,
+      "approx_vm_steps": 1600
+    },
+    "planner": {
+      "median_ms": 0.9648,
+      "p95_ms": 1.5599,
+      "approx_vm_steps": 1600
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING PRIMARY KEY (learner=?)"
+    ]
+  },
+  {
+    "own": 1000,
+    "others": 19000,
+    "history": {
+      "median_ms": 5.2038,
+      "p95_ms": 7.3544,
+      "approx_vm_steps": 16000
+    },
+    "planner": {
+      "median_ms": 5.9769,
+      "p95_ms": 8.6002,
+      "approx_vm_steps": 16000
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING PRIMARY KEY (learner=?)"
+    ]
+  }
+]

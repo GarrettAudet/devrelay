@@ -1,0 +1,54 @@
+[
+  {
+    "own": 100,
+    "others": 0,
+    "history": {
+      "median_ms": 2.1874,
+      "p95_ms": 3.192,
+      "approx_vm_steps": 1600
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING PRIMARY KEY (learner=?)"
+    ]
+  },
+  {
+    "own": 1000,
+    "others": 0,
+    "history": {
+      "median_ms": 10.9291,
+      "p95_ms": 13.6392,
+      "approx_vm_steps": 16000
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING PRIMARY KEY (learner=?)"
+    ]
+  },
+  {
+    "own": 100,
+    "others": 19000,
+    "history": {
+      "median_ms": 0.6996,
+      "p95_ms": 0.8276,
+      "approx_vm_steps": 1600
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING PRIMARY KEY (learner=?)"
+    ]
+  },
+  {
+    "own": 1000,
+    "others": 19000,
+    "history": {
+      "median_ms": 6.7111,
+      "p95_ms": 9.4431,
+      "approx_vm_steps": 16000
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING PRIMARY KEY (learner=?)"
+    ]
+  }
+]

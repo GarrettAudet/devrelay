@@ -1,0 +1,13 @@
+No implementation defects found against the supplied decision text. `decision.md` is absent from the checkout.
+
+- **Contract:** `planner.py` correctly handles recovery, gap ranking, evidence ordering, family exclusion, case selection and retest dates.
+- **Regression:** Release 1 code and existing tests remain unchanged.
+- **User journey:** Reopened serialized SQLite state returned Math with retest day 7, selected a fitting case from 1,000 choices, suggested a micro-drill when time was insufficient, and switched to Structure after recovery.
+- **Test sensitivity:** An in-memory mutation reducing the review reserve to one minute caused `test_planner.py:74` to fail as expected.
+- **Handoff:** README covers flow, invariants, complexity, limits and policy changes.
+
+**Acceptance blocker:** Native `python -B -m unittest discover` stalled during file-backed persistence testing. Temporary-write approval failed. Nine tests passed unchanged, and all eleven passed with an in-memory persistence substitute. The required native verification remains incomplete.
+
+No files edited.
+
+REJECT

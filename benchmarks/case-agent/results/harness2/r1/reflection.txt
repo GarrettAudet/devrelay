@@ -1,0 +1,45 @@
+<edits>
+component: AGENTS.md
+candidates: inv1, dom1, agg1
+change: Replaced generic implementation and verification guidance with an explicit skill trigger. inv1 targeted Python API edits. dom1 and agg1 targeted interview history and retained simplicity and verification guidance.
+observed: All three candidates opened their named skill in the first action, before implementation. base1 instead attempted to read the absent decision file and recovered on its second action. Each trigger arrived alongside its skill, so their individual contributions cannot be separated.
+verdict: confounded
+
+component: python-api-check/SKILL.md
+candidates: inv1
+change: Added checkout-specific guidance, independent expected results, type-sensitive input snapshots, baseline checksum comparison and final handoff review.
+observed: inv1 used the inline contract immediately, captured the baseline checksum before editing, and implemented check_record to compare values and types after successful, stale, replayed and rejected calls. Its final verification repeated discovery, compared the checksum and reopened the README. base1 reused submitted dictionaries in history expectations and relied on repository status for baseline preservation. agg1 reproduced the snapshot checks without the checkout and checksum procedures.
+verdict: confounded
+
+component: learner-evidence/SKILL.md
+candidates: dom1, agg1
+change: dom1 prescribed independent moves between occupied groups, dispute and replay assertions, and schema-aware SQLite complexity accounting. agg1 condensed these instructions and incorporated inv1's type-sensitive nonmutation checks.
+observed: dom1's test_move_between_occupied_groups and agg1's test_move_and_dispute independently changed family and skill, checked both groups after each move and dispute, and verified that replay returned False. base1 and inv1 changed both grouping fields together. During verification, dom1 and agg1 obtained primary-key searches and documented range retrieval separately from sorting. base1 and inv1 obtained secondary-index searches without accounting for possible table probes. agg1 additionally checked input snapshots and field types in submit, although some history expectations still reused submitted dictionaries. Both skill versions bundled several changes with their triggers.
+verdict: confounded
+
+component: .agents/skills/README.md
+candidates: inv1, dom1, agg1
+change: Added identical documentation describing skill discovery, frontmatter and on-demand loading.
+observed: All three runs opened their selected skill directly in the first action. None recorded reading this documentation.
+verdict: no observed effect
+
+component: .codex/README.md
+candidates: inv1, dom1, agg1
+change: Added identical documentation describing lifecycle hooks without configuring a hook.
+observed: No candidate trajectory recorded a hook invocation or hook-generated intervention.
+verdict: no observed effect
+
+component: scripts/README.md
+candidates: inv1, dom1, agg1
+change: Added identical documentation describing deterministic helpers without providing a helper.
+observed: All three candidates performed verification through their own commands. None invoked a harness helper.
+verdict: no observed effect
+
+component: sub_agents/README.md
+candidates: inv1, dom1, agg1
+change: Added identical documentation describing delegated roles without defining a role.
+observed: No delegation occurred in base1, inv1, dom1 or agg1.
+verdict: no observed effect
+</edits>
+
+NO_ENTRY

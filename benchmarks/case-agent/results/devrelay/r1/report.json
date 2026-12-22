@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "file": "reviews.json",
+      "id": "reviews",
+      "status": "pass",
+      "sha256": "841e6d3c11f4ab1186837317385e8e2bdc27c9b1a96d3698fdaf6446b4cd4e0d"
+    },
+    {
+      "file": "native.txt",
+      "id": "native-tests",
+      "status": "pass",
+      "sha256": "2aa94f9447a33fe77e67cb9b159db6f0fdf2e515e7fed98fc606ae6098468784"
+    },
+    {
+      "file": "hidden.json",
+      "id": "contract",
+      "status": "pass",
+      "sha256": "29a9512e05584a31b2d71eb248723441dcda2d162decba3b81891f6a7100eb56"
+    },
+    {
+      "file": "native.txt",
+      "id": "regressions",
+      "status": "pass",
+      "sha256": "2aa94f9447a33fe77e67cb9b159db6f0fdf2e515e7fed98fc606ae6098468784"
+    },
+    {
+      "file": "journey.json",
+      "id": "user-journey",
+      "status": "pass",
+      "sha256": "68d2aca07e43503ccf586d156b3b0d40a6abdbbd39e92ba6b81f2f3559cd8bb6"
+    }
+  ],
+  "approval": "76b5912ca44bf9a8544e0aa0cf3d05a6dde6abd64cab133f76f3f03de61e05b7",
+  "tree": "50eb5256655bce72f7bb89a249fa5a12fc78ac636f6d29d1e3b12152df1dfe8c"
+}

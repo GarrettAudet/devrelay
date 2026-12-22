@@ -1,0 +1,50 @@
+<edits>
+component: AGENTS.md
+candidates: inv1, dom1, agg1
+change: Replaced generic implementation and verification guidance with a preserve-release trigger in inv1, a practice-plan trigger retaining readability guidance in dom1, and both triggers with preservation first in agg1.
+observed: At the opening action, inv1 and dom1 each read their named skill, and agg1 read both in the prescribed order. Base1 opened the source materials directly. Every trigger was introduced alongside its corresponding skill.
+verdict: confounded
+
+component: .agents/skills/preserve-release/SKILL.md
+candidates: inv1, agg1
+change: Inv1 specified the inline contract, protected files, before-and-after hashes, six-test baseline and documentation reread. Agg1 retained the preservation check, made hashing conditional on baseline availability and removed checkout-specific instructions.
+observed: Base1 and dom1 checked Git status before and after editing, which listed protected files as untracked. Inv1 displayed three matching hashes before editing and after verification, and reread the module and README. Agg1 requested hashes before editing and displayed three after discovery, although its initial values are truncated in the record. Both variants added preservation evidence. Only inv1 performed the documentation reread, which revealed no recorded discrepancy.
+verdict: helped
+
+component: .agents/skills/practice-plan/SKILL.md
+candidates: dom1, agg1
+change: Dom1 prescribed distinct identifiers, a paired family-exclusion regression and reversed same-day recovery sequences. Agg1 condensed those checks and explicitly required catalog immutability and transaction preservation.
+observed: At the test-writing edit, base1 and inv1 reused identifiers across roles and lacked the paired reversal. Dom1 and agg1 both produced tests switching Basic to Advanced by changing only the higher-tier family while keeping evidence and retest fixed. Both also held Structure and Outline fixed while reversing outcomes and checking different evidence, retest and explanations. Discovery passed 13 tests in dom1 and 12 in agg1. Agg1 restored the transaction assertion present in base1 and inv1 but absent in dom1. The incremental effect of that added instruction is confounded.
+verdict: helped
+
+component: .agents/skills/README.md
+candidates: inv1, dom1, agg1
+change: Added identical guidance on skill discovery, placement and frontmatter.
+observed: All three opening actions read the named skill files directly. No trajectory records consulting this README.
+verdict: no observed effect
+
+component: .codex/README.md
+candidates: inv1, dom1, agg1
+change: Added identical documentation describing lifecycle hooks and their configuration.
+observed: No candidate installed a hook or recorded a hook intervention during editing or verification.
+verdict: no observed effect
+
+component: scripts/README.md
+candidates: inv1, dom1, agg1
+change: Added identical documentation describing deterministic helper scripts.
+observed: None of the three candidate trajectories created or invoked a harness helper. Verification used direct commands.
+verdict: no observed effect
+
+component: sub_agents/README.md
+candidates: inv1, dom1, agg1
+change: Added identical documentation describing delegated agent roles.
+observed: All three candidate trajectories completed implementation and verification without delegation.
+verdict: no observed effect
+</edits>
+
+<experience>
+cue: A recommendation depends on distinct identity fields or ordered events, and an incorrect implementation could produce the same visible recommendation as a correct one.
+lesson: In the practice-plan skill, require paired public-API regression tests with distinct values for each identity field. Change one decision-relevant condition between cases and specify which outputs must change and which must remain fixed. When the recommendation stays identical, check the supporting evidence and explanation.
+evidence: The practice-plan/SKILL.md row shows that dom1 and agg1 both implemented the family-only switch and the reversed recovery sequence. Base1 and inv1 reused identifiers and omitted those paired checks. The AGENTS.md row confirms that both runs read the relevant skill before implementation.
+confidence: medium, because two different skill formulations produced the same concrete coverage improvements across different harness compositions, although the trigger and skill were never independently varied and no faulty implementation was tested.
+</experience>

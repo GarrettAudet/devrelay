@@ -1,0 +1,7 @@
+{
+  "detected": true,
+  "failures": [
+    "test_planner.PlannerTests.test_filters_and_case_order",
+    "test_planner.PlannerTests.test_old_family_across_skills"
+  ]
+}

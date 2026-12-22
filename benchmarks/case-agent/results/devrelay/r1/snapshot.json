@@ -1,0 +1,38 @@
+{
+  "hashes": {
+    ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "learner.py": "bf5e491d30fe7b66ea2dd8e73b4baac0d8601965f23035b66c550a33dd3a1e0f",
+    "README.md": "e2efab5091d267d64e63ec874fe5a7fd646b504af723fc14684dd9c775fcd908",
+    "test_baseline.py": "77137ffafa6f272e1efff8439fb8f663e4b4f00c579765954532860290e36ee7",
+    "test_learner.py": "6f46a71a2975f08756dfd0e50538db747f6d3b9342f5cee74e3d58e0058b29a3"
+  },
+  "modified_prior_files": [
+    "learner.py"
+  ],
+  "code": {
+    "learner.py": {
+      "lines": 77,
+      "functions": 5,
+      "longest": [
+        "record",
+        20
+      ]
+    },
+    "test_baseline.py": {
+      "lines": 12,
+      "functions": 1,
+      "longest": [
+        "test_existing_history",
+        8
+      ]
+    },
+    "test_learner.py": {
+      "lines": 99,
+      "functions": 8,
+      "longest": [
+        "test_validation_precedes_even_stale_replay",
+        18
+      ]
+    }
+  }
+}

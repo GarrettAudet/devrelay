@@ -1,0 +1,27 @@
+{
+  "apiVersion": "devrelay.dev/v1alpha1",
+  "kind": "ProjectContext",
+  "projectId": "devrelay",
+  "lifecycle": "existing",
+  "summary": "Complete the existing Windows Desktop-operated runtime under the current approved HO-001 requirements pair. Reconcile historical architecture and planning through the change lifecycle; treat unaccepted implementation as candidate input. This context is not a Gate approval or release acceptance.",
+  "stakeholders": [
+    "DevRelay owner and maintainer",
+    "Desktop engineering operators",
+    "Module, adapter, verification and integration authors"
+  ],
+  "domainConstraints": [
+    "Desktop remains the agent operator; the local runtime owns durable state, validation and recovery.",
+    "Core-derived dependency frontiers govern parallel work; each managed task requires exact memory bindings and isolated worktree ownership.",
+    "Independent review, verification, integration and business acceptance remain distinct authorities.",
+    "Finish the runtime release before the local visual workspace or optional Cognee integration.",
+    "Release scope is Windows Desktop GitHub source plus an installable library, not a hosted service or autonomous CLI agent launcher.",
+    "Preserve prior approved artifacts and change lineage; never retrofit approvals to candidate test results."
+  ],
+  "conventions": [
+    "Prefer the simplest correct implementation that another maintainer can explain and change.",
+    "Use explicit contracts, bounded effects, exact digests and replayable evidence.",
+    "Reject expired ownership and verify checkpoint recovery rather than reviving stale leases.",
+    "Distinguish simulated provider fixtures from live Desktop execution evidence."
+  ],
+  "sourceRefs": []
+}

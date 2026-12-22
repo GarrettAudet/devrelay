@@ -1,0 +1,2 @@
+_bmad/**/scripts/*.py -text whitespace=cr-at-eol
+integration/runtime.json -text whitespace=cr-at-eol

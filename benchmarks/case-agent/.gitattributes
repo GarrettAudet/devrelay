@@ -1,0 +1,8 @@
+apps/** -text whitespace=cr-at-eol
+seed/** -text whitespace=cr-at-eol
+results/** -text whitespace=cr-at-eol
+r1/** -text whitespace=cr-at-eol
+r2/** -text whitespace=cr-at-eol
+checks.py -text whitespace=cr-at-eol
+run-h2.py -text whitespace=cr-at-eol
+protocol.md -text whitespace=cr-at-eol

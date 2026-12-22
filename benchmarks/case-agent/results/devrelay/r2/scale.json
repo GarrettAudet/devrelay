@@ -1,0 +1,74 @@
+[
+  {
+    "own": 100,
+    "others": 0,
+    "history": {
+      "median_ms": 1.1323,
+      "p95_ms": 1.2948,
+      "approx_vm_steps": 1700
+    },
+    "planner": {
+      "median_ms": 1.5088,
+      "p95_ms": 2.6021,
+      "approx_vm_steps": 1700
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING INDEX sqlite_autoindex_learner_evidence_1 (learner=?)"
+    ]
+  },
+  {
+    "own": 1000,
+    "others": 0,
+    "history": {
+      "median_ms": 6.4314,
+      "p95_ms": 12.9257,
+      "approx_vm_steps": 17000
+    },
+    "planner": {
+      "median_ms": 9.0612,
+      "p95_ms": 15.4502,
+      "approx_vm_steps": 17000
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING INDEX sqlite_autoindex_learner_evidence_1 (learner=?)"
+    ]
+  },
+  {
+    "own": 100,
+    "others": 19000,
+    "history": {
+      "median_ms": 1.1645,
+      "p95_ms": 1.8168,
+      "approx_vm_steps": 1700
+    },
+    "planner": {
+      "median_ms": 2.6692,
+      "p95_ms": 5.4009,
+      "approx_vm_steps": 1700
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING INDEX sqlite_autoindex_learner_evidence_1 (learner=?)"
+    ]
+  },
+  {
+    "own": 1000,
+    "others": 19000,
+    "history": {
+      "median_ms": 8.6137,
+      "p95_ms": 27.6659,
+      "approx_vm_steps": 17000
+    },
+    "planner": {
+      "median_ms": 7.5903,
+      "p95_ms": 12.3665,
+      "approx_vm_steps": 17000
+    },
+    "queries": 1,
+    "access": [
+      "SEARCH learner_evidence USING INDEX sqlite_autoindex_learner_evidence_1 (learner=?)"
+    ]
+  }
+]

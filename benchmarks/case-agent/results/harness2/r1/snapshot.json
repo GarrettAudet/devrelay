@@ -1,0 +1,38 @@
+{
+  "hashes": {
+    ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "learner.py": "0924781d7a7dd2673c1014e3732cf60969e8ef8725e70cb86b468da46e785ae4",
+    "README.md": "277f5c78e7974ae1f3d63450fc5ba2be1b8be470e91218356db5865073b826f2",
+    "test_baseline.py": "77137ffafa6f272e1efff8439fb8f663e4b4f00c579765954532860290e36ee7",
+    "test_learner.py": "0ce57df52ffeaf977a8b1ec796312c18cc533b1d754f5f0f8f33d56862103d8d"
+  },
+  "modified_prior_files": [
+    "learner.py"
+  ],
+  "code": {
+    "learner.py": {
+      "lines": 80,
+      "functions": 5,
+      "longest": [
+        "record",
+        17
+      ]
+    },
+    "test_baseline.py": {
+      "lines": 12,
+      "functions": 1,
+      "longest": [
+        "test_existing_history",
+        8
+      ]
+    },
+    "test_learner.py": {
+      "lines": 127,
+      "functions": 10,
+      "longest": [
+        "test_transaction_and_reopen",
+        21
+      ]
+    }
+  }
+}

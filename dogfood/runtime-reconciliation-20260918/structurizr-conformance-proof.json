@@ -1,0 +1,27 @@
+{
+  "apiVersion": "devrelay.dev/v1alpha1",
+  "kind": "StructurizrConformanceProof",
+  "status": "pass",
+  "parser": {
+    "product": "Structurizr",
+    "version": "2026.06.28",
+    "artifactDigest": "sha256:7bcee3932b1a6e62c07113008ec4959ced6700f666a3d02f708a1a2ebfdefed0",
+    "runtimeRequirement": { "product": "Java", "majorVersion": 21 }
+  },
+  "inputs": {
+    "workspaceDigest": "sha256:a6b1ad1cde5eb12ccb6556db75f69455053447f43f89ae2c60f30bb1b0e33d10",
+    "candidateDigest": "sha256:ec73562fd9139b3307e46b25ae85885e043461727d5fa74383f5c6435db61717"
+  },
+  "export": {
+    "format": "json",
+    "normalization": "devrelay-c4-model/v1",
+    "normalizedModelDigest": "sha256:1755ca2ecd9ca421bf1ac846d439a182578fbcc22b61c6eaaeb6156e88fe1c8f"
+  },
+  "comparison": {
+    "elements": { "count": 182, "digest": "sha256:1fdb864a1ba1cc8c9f2575521713973fd5d2c90436a8e816b0bcef829414e789", "match": true },
+    "relationships": { "count": 171, "digest": "sha256:cd380f921f25c73098070a7e2fae266df715337898297676daa927ddda742447", "match": true },
+    "hierarchy": { "digest": "sha256:f771df1d2a926a649c1c46ef5be135d2243275bf36e5bf55be1ceddc0750745b", "match": true },
+    "views": { "count": 55, "digest": "sha256:4402d0fec567355737199b7d79fef31353d30bf065e4f2f5093670f52b55fa9d", "match": true }
+  },
+  "contentDigest": "sha256:8bf63162b8415afbbb82408eae472d8aff5fdf653bad7e36e5580218d2f96dcc"
+}

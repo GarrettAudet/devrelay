@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevRelay"
+  short_description: "Plan, build and verify with BMAD Studio"
+  default_prompt: "Use $devrelay to start or resume the engineering workflow for this project."

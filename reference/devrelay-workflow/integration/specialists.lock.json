@@ -1,0 +1,11 @@
+{
+  "test-design": {
+    "source": "https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise.git",
+    "version": "4.10.3",
+    "commit": "c54253c304c812c7e6ac8a313378a526b019c73d",
+    "files": [
+      "skills/bmad-tea-test-design/SKILL.md",
+      "skills/bmod-tea/bmod.toml"
+    ]
+  }
+}

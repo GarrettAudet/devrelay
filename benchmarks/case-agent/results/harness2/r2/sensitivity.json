@@ -1,0 +1,84 @@
+{
+  "clean": [],
+  "accept_extra_fields": [
+    "test_invalid_events"
+  ],
+  "bool_day": [
+    "test_invalid_events"
+  ],
+  "count_assisted": [
+    "test_revisions_and_eligibility",
+    "test_invalid_events"
+  ],
+  "ignore_disputes": [
+    "test_move_and_dispute",
+    "test_move_and_dispute",
+    "test_invalid_events"
+  ],
+  "discard_incidents": [
+    "test_invalid_events"
+  ],
+  "auto_commit": [
+    "test_transaction_and_reopen",
+    "test_one_pass_and_read_only"
+  ],
+  "replay_writes": [
+    "test_move_and_dispute",
+    "test_move_and_dispute",
+    "test_revisions_and_eligibility"
+  ],
+  "alter_input": [
+    "test_move_and_dispute",
+    "test_move_and_dispute",
+    "test_revisions_and_eligibility"
+  ],
+  "integer_passed": [
+    "test_invalid_events",
+    "test_literal_keys_ties_and_isolation",
+    "test_move_and_dispute",
+    "test_move_and_dispute",
+    "test_revisions_and_eligibility"
+  ],
+  "reverse_ties": [
+    "test_literal_keys_ties_and_isolation",
+    "test_same_day_recovery_and_relapse"
+  ],
+  "ignore_verification": [
+    "test_filters_and_case_order"
+  ],
+  "allow_incomplete": [
+    "test_filters_and_case_order"
+  ],
+  "reuse_family": [
+    "test_filters_and_case_order",
+    "test_old_family_across_skills"
+  ],
+  "future_leak": [
+    "test_one_pass_and_read_only"
+  ],
+  "rank_first": [
+    "test_one_pass_and_read_only"
+  ],
+  "tier_blind": [
+    "test_filters_and_case_order"
+  ],
+  "overrun": [
+    "test_filters_and_case_order"
+  ],
+  "reversed_evidence": [
+    "test_window_and_gap_priority"
+  ],
+  "late_retest": [
+    "test_filters_and_case_order",
+    "test_old_family_across_skills",
+    "test_one_pass_and_read_only",
+    "test_same_day_recovery_and_relapse",
+    "test_window_and_gap_priority"
+  ],
+  "empty_rationale": [
+    "test_empty_history_and_minimum_budget",
+    "test_filters_and_case_order",
+    "test_one_pass_and_read_only",
+    "test_same_day_recovery_and_relapse"
+  ]
+}

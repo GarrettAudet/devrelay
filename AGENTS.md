@@ -162,6 +162,29 @@ backend, or live upstream interoperability from fixture evidence.
 - Module-owned schemas compile through the generic schema helper; do not add
   module-ID conditionals to Core.
 
+## Code simplicity and readability
+
+Prefer the simplest correct implementation that a maintainer can readily
+understand, explain, test, and change. Optimize for clarity, not minimum line
+count or cleverness. This rule applies to every agent's implementation and review.
+
+- Use descriptive names, explicit inputs and outputs, straightforward control
+  flow, and focused functions with clear ownership of state and effects.
+- Avoid speculative abstractions, unnecessary dependencies, deep indirection,
+  compressed expressions, and configuration without a concrete requirement.
+- Reuse established contracts and helpers when their semantics match. Do not
+  duplicate authoritative rules or force unrelated behavior into one abstraction.
+- Keep orchestration readable: compose bounded operations instead of growing
+  monolithic handlers. Preserve Module ownership and Generic Core neutrality.
+- Comments explain non-obvious intent, constraints, and safety reasoning;
+  tests demonstrate ordinary use as well as failure and recovery behavior.
+- During review, ask whether the change can be explained plainly, whether each
+  abstraction is necessary, and whether a simpler design preserves correctness.
+  Record the reason for unavoidable complexity.
+- Never simplify by removing validation, authorization boundaries, durable
+  checkpoints, traceability, or required verification. Refactor incrementally
+  with behavior-preserving tests; this rule does not authorize a broad rewrite.
+
 ## Workflow
 
 Before implementation:

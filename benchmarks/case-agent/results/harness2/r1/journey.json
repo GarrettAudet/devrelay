@@ -1,0 +1,12 @@
+[
+  {
+    "journey": "Resume a partial answer and a later independent pass. Ignore assisted retry and replay.",
+    "success": true,
+    "failureHandled": true
+  },
+  {
+    "journey": "Dispute the grade and prevent an old replay from restoring it after restart.",
+    "success": true,
+    "failureHandled": true
+  }
+]

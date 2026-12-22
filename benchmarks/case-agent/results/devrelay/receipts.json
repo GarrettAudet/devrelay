@@ -1,0 +1,39 @@
+{
+  "r1": {
+    "base": "67d601ec78a5b1dbd21e8e17ce5555997dee00b2",
+    "staffing": {
+      "level": "medium",
+      "planners": {
+        "architect": "Trace the public contract through modules and state ownership. Identify the smallest safe change boundaries."
+      }
+    },
+    "taskHash": "d1014552d1617c41183946477c0805ac452de559878c596ef8a837c0591fc0f2",
+    "required": [
+      "reviews",
+      "native-tests",
+      "contract",
+      "regressions",
+      "user-journey"
+    ],
+    "approval": "76b5912ca44bf9a8544e0aa0cf3d05a6dde6abd64cab133f76f3f03de61e05b7",
+    "gate": "ready-for-owner-review"
+  },
+  "r2": {
+    "base": "98c207576fb51b58a1f3b6ec37179d4043de49f0",
+    "staffing": {
+      "level": "small",
+      "planners": {}
+    },
+    "taskHash": "e953634581d8445d2c082126465764a9edc1579cd719e7fa7b28d9ff27b2dc05",
+    "required": [
+      "reviews",
+      "native-tests",
+      "contract",
+      "regressions",
+      "user-journey"
+    ],
+    "approval": "2252284cf440dd7a2edb7b025ad7afa40a719814a5a5e5543be32671e22c3db0",
+    "gate": "REJECT, no sealed candidate",
+    "reason": "Read-only reviewer unable to run persistence tests using scratch files."
+  }
+}

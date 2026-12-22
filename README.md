@@ -3,6 +3,14 @@
 DevRelay is a small deterministic runner for composable software-engineering
 Modules with a Core-owned lifecycle traceability sidecar.
 
+The [DevRelay North Star](docs/north-star.md) explains how we want to adapt
+the workflow to each feature, learn from approved feedback, and measure speed
+and quality against default Codex.
+
+## Architecture and comparison
+
+The [architecture outline](docs/architecture-and-pilot.md) separates this runner from the [BMAD Studio workflow](reference/devrelay-workflow/README.md) used in the [two-release Case Agent comparison with Harness²](benchmarks/case-agent/README.md). The benchmark includes both code submissions, held-out checks and a local replay.
+
 ## Current status and pickup
 
 Use these documents in order when inspecting or resuming DevRelay:

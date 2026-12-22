@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ADR-RUNTIME-OWNERSHIP",
+    "title": "Compose Desktop orchestration around existing lifecycle authorities",
+    "status": "proposed",
+    "contextAndProblemStatement": "The current runtime candidates combine scheduling, quality, continuity and operator controls. Their ownership must be explicit without adding another progression authority or requiring manual worktree bookkeeping.",
+    "decisionDrivers": ["Simple operator experience", "Deterministic progression", "Independent verification", "Replaceable bounded integrations"],
+    "consideredOptions": [
+      {"id": "OPT-RUNTIME-BOUNDED", "title": "Bounded coordinator and independently owned cross-cutting Modules", "pros": ["Preserves existing Gates and provider-neutral boundaries", "Allows independent work without shared authority"], "cons": ["Requires explicit handoffs and composition tests"]},
+      {"id": "OPT-RUNTIME-MONOLITH", "title": "One host handler owns planning, execution and approval", "pros": ["Fewer immediate integration points"], "cons": ["Conflates approval and implementation", "Makes state and failures harder to understand"]}
+    ],
+    "outcome": {"chosenOptionId": "OPT-RUNTIME-BOUNDED", "justification": "Keep orchestration understandable through explicit small operations while preserving distinct readiness, verification, integration, memory and Gate ownership."},
+    "consequences": [{"polarity": "positive", "statement": "Agents can work in parallel within exact ownership boundaries."}, {"polarity": "negative", "statement": "Every boundary needs versioned inputs and composed evidence."}],
+    "confirmation": "Pending: declared chain execution, Gate review, independent authority tests and real installed Desktop end-to-end evidence.",
+    "relatedDecisionIds": [], "supersedesDecisionIds": [],
+    "affectedTargets": [{"kind": "element", "id": "EL-RUNTIME-ORCHESTRATOR"}, {"kind": "element", "id": "EL-RUNTIME-QUALITY"}, {"kind": "element", "id": "EL-RUNTIME-CONTINUITY"}, {"kind": "element", "id": "EL-RUNTIME-PROJECT-CONTROL"}, {"kind": "element", "id": "EL-RUNTIME-HUMAN-CONTROL"}],
+    "sourceRequirementIds": ["CON-DO-CROSS-CUTTING-001", "CON-HO-NO-STAGE-001", "CON-QC-NO-STAGE-001", "NFR-QC-MODULARITY-001"],
+    "sourceRefs": [], "format": {"name": "MADR", "version": "4.0"}
+  },
+  {
+    "id": "ADR-RUNTIME-UNCERTAINTY",
+    "title": "Recover expired or uncertain work through exact checkpoints, never blind replay",
+    "status": "proposed",
+    "contextAndProblemStatement": "A saved host test lost its lease across a long scheduling gap. Dispatch and integration can likewise finish externally without returning a recorded response. Neither uncertainty nor expired ownership can safely imply completion or permit repeated effects.",
+    "decisionDrivers": ["No duplicate effects", "No false completion", "Restart-safe ownership"],
+    "consideredOptions": [
+      {"id": "OPT-RUNTIME-RECONCILE", "title": "Fail closed and reconcile exact durable evidence", "pros": ["Preserves ownership and effect identity", "Separates safe preparation replay from uncertain effects"], "cons": ["Some interruptions require operator reconciliation"]},
+      {"id": "OPT-RUNTIME-RETRY", "title": "Extend stale leases and retry every failed operation", "pros": ["Appears to recover automatically"], "cons": ["Can duplicate tasks or integration", "Can overwrite successor ownership"]}
+    ],
+    "outcome": {"chosenOptionId": "OPT-RUNTIME-RECONCILE", "justification": "An expired owner must stop. A new owner reconstructs durable state and establishes whether an effect happened before deciding to retry, resume or quarantine."},
+    "consequences": [{"polarity": "positive", "statement": "Interrupted work remains auditable without granting stale authority."}, {"polarity": "negative", "statement": "Recovery requires phase-specific tests and explicit uncertainty handling."}],
+    "confirmation": "Pending: injected-clock queue recovery, successor-owner rejection, lost dispatch response, interrupted integration and fresh-task recovery tests.",
+    "relatedDecisionIds": ["ADR-RUNTIME-OWNERSHIP"], "supersedesDecisionIds": [],
+    "affectedTargets": [{"kind": "element", "id": "EL-RUNTIME-ORCHESTRATOR"}, {"kind": "element", "id": "EL-RUNTIME-WORKTREES"}, {"kind": "element", "id": "EL-RUNTIME-CONTINUITY"}],
+    "sourceRequirementIds": ["NFR-DO-RELIABILITY-001", "NFR-QC-RECOVERY-001", "CON-QC-EXACT-REUSE-001"],
+    "sourceRefs": [], "format": {"name": "MADR", "version": "4.0"}
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "own": 100,
+    "others": 0,
+    "distinct": 100,
+    "history": {
+      "devrelay": {
+        "median_ms": 0.839,
+        "p95_ms": 1.314,
+        "peak_python_bytes": 55380
+      },
+      "harness2": {
+        "median_ms": 1.007,
+        "p95_ms": 1.352,
+        "peak_python_bytes": 54028
+      }
+    }
+  },
+  {
+    "own": 1000,
+    "others": 0,
+    "distinct": 1000,
+    "history": {
+      "devrelay": {
+        "median_ms": 5.334,
+        "p95_ms": 10.202,
+        "peak_python_bytes": 539908
+      },
+      "harness2": {
+        "median_ms": 6.249,
+        "p95_ms": 10.734,
+        "peak_python_bytes": 585596
+      }
+    }
+  },
+  {
+    "own": 100,
+    "others": 19000,
+    "distinct": 100,
+    "history": {
+      "devrelay": {
+        "median_ms": 0.574,
+        "p95_ms": 0.672,
+        "peak_python_bytes": 55412
+      },
+      "harness2": {
+        "median_ms": 0.621,
+        "p95_ms": 0.695,
+        "peak_python_bytes": 54028
+      }
+    }
+  },
+  {
+    "own": 1000,
+    "others": 19000,
+    "distinct": 1000,
+    "history": {
+      "devrelay": {
+        "median_ms": 5.313,
+        "p95_ms": 8.818,
+        "peak_python_bytes": 539908
+      },
+      "harness2": {
+        "median_ms": 6.011,
+        "p95_ms": 9.443,
+        "peak_python_bytes": 585596
+      }
+    }
+  },
+  {
+    "own": 1000,
+    "others": 19000,
+    "distinct": 20,
+    "history": {
+      "devrelay": {
+        "median_ms": 6.239,
+        "p95_ms": 14.422,
+        "peak_python_bytes": 499350
+      },
+      "harness2": {
+        "median_ms": 5.963,
+        "p95_ms": 10.184,
+        "peak_python_bytes": 13491
+      }
+    }
+  }
+]

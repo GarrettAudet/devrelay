@@ -1,0 +1,54 @@
+{
+  "hashes": {
+    ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "learner.py": "bf5e491d30fe7b66ea2dd8e73b4baac0d8601965f23035b66c550a33dd3a1e0f",
+    "planner.py": "2c28f3c942b0e13dbd329d4295c26270cf5a8405384f1b9bdef079cd62b7fb79",
+    "README.md": "c0decb7d54df9d78375f9034ede46f19fb31e3baf35c32521998d63ef27c08bd",
+    "test_baseline.py": "77137ffafa6f272e1efff8439fb8f663e4b4f00c579765954532860290e36ee7",
+    "test_learner.py": "6f46a71a2975f08756dfd0e50538db747f6d3b9342f5cee74e3d58e0058b29a3",
+    "test_planner.py": "5acba756f80df51588158c3630c113cdce8ff2a2008252c2f2756676bd108a25"
+  },
+  "modified_prior_files": [],
+  "code": {
+    "learner.py": {
+      "lines": 77,
+      "functions": 5,
+      "longest": [
+        "record",
+        20
+      ]
+    },
+    "planner.py": {
+      "lines": 52,
+      "functions": 1,
+      "longest": [
+        "plan",
+        45
+      ]
+    },
+    "test_baseline.py": {
+      "lines": 12,
+      "functions": 1,
+      "longest": [
+        "test_existing_history",
+        8
+      ]
+    },
+    "test_learner.py": {
+      "lines": 99,
+      "functions": 8,
+      "longest": [
+        "test_validation_precedes_even_stale_replay",
+        18
+      ]
+    },
+    "test_planner.py": {
+      "lines": 88,
+      "functions": 7,
+      "longest": [
+        "test_twelve_minutes_after_reopen",
+        21
+      ]
+    }
+  }
+}

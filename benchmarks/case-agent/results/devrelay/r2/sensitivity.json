@@ -1,0 +1,74 @@
+{
+  "clean": [],
+  "accept_extra_fields": [
+    "test_validation_precedes_even_stale_replay"
+  ],
+  "bool_day": [
+    "test_validation_precedes_even_stale_replay",
+    "test_validation_precedes_even_stale_replay",
+    "test_validation_precedes_even_stale_replay"
+  ],
+  "count_assisted": [
+    "test_caller_can_roll_back_correction_and_unrelated_write",
+    "test_eligibility_ties_and_isolation",
+    "test_case_filters_and_ranking",
+    "test_validation_precedes_even_stale_replay",
+    "test_validation_precedes_even_stale_replay"
+  ],
+  "ignore_disputes": [
+    "test_dispute_reveals_next_answer_after_reopen",
+    "test_validation_precedes_even_stale_replay",
+    "test_validation_precedes_even_stale_replay"
+  ],
+  "discard_incidents": [
+    "test_validation_precedes_even_stale_replay",
+    "test_validation_precedes_even_stale_replay"
+  ],
+  "auto_commit": [
+    "test_caller_can_roll_back_correction_and_unrelated_write"
+  ],
+  "replay_writes": [
+    "test_dispute_reveals_next_answer_after_reopen",
+    "test_revisions_and_conflict"
+  ],
+  "alter_input": [],
+  "integer_passed": [
+    "test_upper_bounds_and_literal_strings"
+  ],
+  "reverse_ties": [
+    "test_eligibility_ties_and_isolation"
+  ],
+  "ignore_verification": [
+    "test_case_filters_and_ranking"
+  ],
+  "allow_incomplete": [
+    "test_case_filters_and_ranking"
+  ],
+  "reuse_family": [
+    "test_case_filters_and_ranking"
+  ],
+  "future_leak": [
+    "test_twelve_minutes_after_reopen"
+  ],
+  "rank_first": [
+    "test_twelve_minutes_after_reopen"
+  ],
+  "tier_blind": [
+    "test_case_filters_and_ranking"
+  ],
+  "overrun": [
+    "test_case_filters_and_ranking"
+  ],
+  "reversed_evidence": [
+    "test_gap_ranking_and_window"
+  ],
+  "late_retest": [
+    "test_gap_ranking_and_window",
+    "test_twelve_minutes_after_reopen"
+  ],
+  "empty_rationale": [
+    "test_case_filters_and_ranking",
+    "test_one_minute_diagnostic",
+    "test_twelve_minutes_after_reopen"
+  ]
+}

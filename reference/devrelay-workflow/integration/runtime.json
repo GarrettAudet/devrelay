@@ -1,0 +1,25 @@
+{
+  "harness": "codex",
+  "provider": "openai",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "harnessConfig": {
+    "args": [
+      "--sandbox",
+      "workspace-write",
+      "--ask-for-approval",
+      "never",
+      "--config",
+      "web_search=\"disabled\""
+    ]
+  },
+  "activeMemory": {
+    "repository": false,
+    "graph": false
+  },
+  "globalAgents": {
+    "postmortem": {
+      "enabled": false
+    }
+  }
+}

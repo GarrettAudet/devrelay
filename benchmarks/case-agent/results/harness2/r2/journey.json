@@ -1,0 +1,35 @@
+[
+  {
+    "journey": "Resume a partial answer and a later independent pass. Ignore assisted retry and replay.",
+    "success": true,
+    "failureHandled": true
+  },
+  {
+    "journey": "A 12-minute Math session becomes a Structure diagnostic after dispute and reopen",
+    "success": true,
+    "failureHandled": true,
+    "before": {
+      "skill": "Math",
+      "evidence": [
+        "air"
+      ],
+      "case": "Birch",
+      "minutes": 12,
+      "retest": 6,
+      "why": "Practice Math. You haven't passed twice since your last miss."
+    },
+    "after": {
+      "skill": "Structure",
+      "evidence": [],
+      "case": "Cedar",
+      "minutes": 12,
+      "retest": null,
+      "why": "No open gaps. Try a Structure diagnostic to check your approach."
+    }
+  },
+  {
+    "journey": "Dispute the grade and prevent an old replay from restoring it after restart.",
+    "success": true,
+    "failureHandled": true
+  }
+]

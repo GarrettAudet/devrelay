@@ -1,0 +1,12 @@
+test_existing_history (test_baseline.HistoryTest.test_existing_history) ... ok
+test_caller_can_roll_back_correction_and_unrelated_write (test_learner.LearnerTest.test_caller_can_roll_back_correction_and_unrelated_write) ... ok
+test_dispute_reveals_next_answer_after_reopen (test_learner.LearnerTest.test_dispute_reveals_next_answer_after_reopen) ... ok
+test_eligibility_ties_and_isolation (test_learner.LearnerTest.test_eligibility_ties_and_isolation) ... ok
+test_revisions_and_conflict (test_learner.LearnerTest.test_revisions_and_conflict) ... ok
+test_upper_bounds_and_literal_strings (test_learner.LearnerTest.test_upper_bounds_and_literal_strings) ... ok
+test_validation_precedes_even_stale_replay (test_learner.LearnerTest.test_validation_precedes_even_stale_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.057s
+
+OK

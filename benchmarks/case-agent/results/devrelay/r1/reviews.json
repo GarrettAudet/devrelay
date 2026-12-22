@@ -1,0 +1,12 @@
+[
+  {
+    "runId": "01a297c4-f323-7531-bee9-4972a8206ecd",
+    "execution": "nv2-bd351b931a938e77662a3ea835826091ea918995983b3381e162070ccafeb2fe",
+    "verdict": "accepted"
+  },
+  {
+    "runId": "01a297c4-f323-7531-bee9-4972a8206ecd",
+    "execution": "nv2-c58a330a748816459aac52f8df18db9f93c831da3a68d2edc30d540188f2c3be",
+    "verdict": "accepted"
+  }
+]

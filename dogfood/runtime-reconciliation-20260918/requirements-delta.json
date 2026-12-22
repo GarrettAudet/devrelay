@@ -1,0 +1,236 @@
+{
+  "kind": "RuntimeReconciliationRequirementsDelta",
+  "authority": "diagnostic-only",
+  "current": {
+    "path": "project/requirements-baseline.json",
+    "id": "requirements-baseline-devrelay-v1-ho-001-human-orchestration-001",
+    "digest": "sha256:bc30f849481c962c66e33ced6791f37e227e949744e54ca42164fcb4df518284"
+  },
+  "prior": {
+    "path": "project/history/2.4.0/requirements-baseline.json",
+    "id": "requirements-baseline-devrelay-v1-rp-001-release-preparation-001",
+    "digest": "sha256:cf9b4018d7572c3955b477cddcc91cb8753b24cc55ab338073898110159b96ea"
+  },
+  "architecture": {
+    "path": "project/architecture-baseline.json",
+    "id": "architecture-baseline-devrelay-v1-rp-001-release-preparation-001",
+    "digest": "sha256:dd4a186047556675e453b7aab0d01ff7aa8db652aca87a3f094b93f5b8fa31e7"
+  },
+  "sections": {
+    "businessObjectives": {
+      "added": [
+        "BO-DEV-AUTOMATIC-MEMORY-001",
+        "BO-DEV-DESKTOP-ORCHESTRATION-001",
+        "BO-DEV-HUMAN-ORCHESTRATION-001",
+        "BO-DEV-QUALITY-CONTINUITY-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "successMetrics": {
+      "added": [
+        "SM-DEV-AUTOMATIC-MEMORY-001",
+        "SM-DEV-DESKTOP-FRONTIER-001",
+        "SM-DEV-DESKTOP-RECOVERY-001",
+        "SM-DEV-DESKTOP-REVIEW-001",
+        "SM-HO-CONTROL-001",
+        "SM-HO-VISIBILITY-001",
+        "SM-QC-CONTROL-001",
+        "SM-QC-QUALITY-001",
+        "SM-QC-REUSE-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "stakeholders": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "users": {
+      "added": [],
+      "changed": [
+        "USR-DEV-WORKFLOW-AUTHOR-001"
+      ],
+      "removed": []
+    },
+    "capabilities": {
+      "added": [
+        "CAP-DEV-AUTOMATIC-MEMORY-001",
+        "CAP-DEV-DESKTOP-OPERATOR-VIEW-001",
+        "CAP-DEV-DESKTOP-ORCHESTRATOR-001",
+        "CAP-DEV-DESKTOP-REVIEW-LOOP-001",
+        "CAP-DEV-DESKTOP-TASK-HARNESS-001",
+        "CAP-DEV-HUMAN-ORCHESTRATION-001",
+        "CAP-DEV-PROJECT-CONTROL-001",
+        "CAP-DEV-QUALITY-POLICY-001",
+        "CAP-DEV-WORK-CONTINUITY-001",
+        "CAP-DEV-WORKTREE-LEASES-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "userJourneys": {
+      "added": [
+        "UJ-DEV-DESKTOP-ORCHESTRATION-001",
+        "UJ-HO-OPERATE-MULTI-AGENT-001",
+        "UJ-QC-QUALITY-CONTINUITY-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "userStories": {
+      "added": [
+        "US-DEV-AUTOMATIC-MEMORY-001",
+        "US-DEV-DESKTOP-OPERATOR-VIEW-001",
+        "US-DEV-DESKTOP-ORCHESTRATE-001",
+        "US-DEV-DESKTOP-REVIEW-001",
+        "US-DEV-DESKTOP-TASK-HARNESS-001",
+        "US-DEV-WORKTREE-LEASES-001",
+        "US-HO-CONTROL-001",
+        "US-HO-VIEW-001",
+        "US-QC-PROJECT-CONTROL-001",
+        "US-QC-QUALITY-POLICY-001",
+        "US-QC-WORK-CONTINUITY-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "acceptanceCriteria": {
+      "added": [
+        "AC-DO-ADVERSARIAL-REVIEW-001",
+        "AC-DO-CONCURRENCY-001",
+        "AC-DO-CONFLICT-001",
+        "AC-DO-DESKTOP-E2E-001",
+        "AC-DO-FRONTIER-001",
+        "AC-DO-HOOKS-001",
+        "AC-DO-MEMORY-BOOTSTRAP-001",
+        "AC-DO-MEMORY-CONCLUDE-001",
+        "AC-DO-MERGE-READINESS-001",
+        "AC-DO-OPERATOR-VIEW-001",
+        "AC-DO-PERMISSIONS-001",
+        "AC-DO-PLUGIN-001",
+        "AC-DO-RECOVERY-001",
+        "AC-DO-REVIEW-POLICY-001",
+        "AC-DO-TASK-ADAPTER-001",
+        "AC-DO-TASK-BINDING-001",
+        "AC-DO-TRACEABILITY-001",
+        "AC-DO-WORKTREE-LEASE-001",
+        "AC-HO-AUTHORITY-001",
+        "AC-HO-CONTROL-001",
+        "AC-HO-DESKTOP-001",
+        "AC-HO-QUEUE-001",
+        "AC-HO-STALE-001",
+        "AC-HO-TOPOLOGY-001",
+        "AC-HO-VIEW-001",
+        "AC-QC-BENCHMARK-001",
+        "AC-QC-COMPOSITION-001",
+        "AC-QC-CONTROL-AUTHORITY-001",
+        "AC-QC-CONTROL-RECONCILIATION-001",
+        "AC-QC-CONTROL-SNAPSHOT-001",
+        "AC-QC-QUALITY-BASELINE-001",
+        "AC-QC-QUALITY-ENFORCEMENT-001",
+        "AC-QC-QUALITY-RESOLUTION-001",
+        "AC-QC-WORK-CONCURRENCY-001",
+        "AC-QC-WORK-IDENTITY-001",
+        "AC-QC-WORK-LINEAGE-001",
+        "AC-QC-WORK-REUSE-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "nonFunctionalRequirements": {
+      "added": [
+        "NFR-DO-DETERMINISM-001",
+        "NFR-DO-PERFORMANCE-001",
+        "NFR-DO-RELIABILITY-001",
+        "NFR-DO-SECURITY-001",
+        "NFR-DO-USABILITY-001",
+        "NFR-HO-DETERMINISM-001",
+        "NFR-HO-SCALE-001",
+        "NFR-HO-SECURITY-001",
+        "NFR-QC-DETERMINISM-001",
+        "NFR-QC-MODULARITY-001",
+        "NFR-QC-RECOVERY-001",
+        "NFR-QC-SCALE-001",
+        "NFR-QC-SECURITY-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "constraints": {
+      "added": [
+        "CON-DO-CROSS-CUTTING-001",
+        "CON-DO-DESKTOP-001",
+        "CON-DO-HUMAN-DECISIONS-001",
+        "CON-DO-MAIN-001",
+        "CON-DO-MEMORY-AUTHORITY-001",
+        "CON-HO-NO-STAGE-001",
+        "CON-HO-REQUEST-ONLY-001",
+        "CON-QC-EXACT-REUSE-001",
+        "CON-QC-NO-STAGE-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "scope": {
+      "added": [
+        "SCOPE-DO-ADAPTER-001",
+        "SCOPE-DO-DOGFOOD-001",
+        "SCOPE-DO-HOST-001",
+        "SCOPE-DO-MEMORY-001",
+        "SCOPE-DO-PLUGIN-001",
+        "SCOPE-DO-REVIEW-001",
+        "SCOPE-HO-E2E-001",
+        "SCOPE-HO-MODULE-001",
+        "SCOPE-QC-BENCHMARK-001",
+        "SCOPE-QC-COMPOSITION-001",
+        "SCOPE-QC-CONTINUITY-001",
+        "SCOPE-QC-CONTROL-001",
+        "SCOPE-QC-QUALITY-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "nonGoals": {
+      "added": [
+        "NG-DO-AGENT-PROVIDER-001",
+        "NG-DO-AUTO-APPROVAL-001",
+        "NG-DO-AUTO-CONFLICT-001",
+        "NG-DO-HOSTED-001",
+        "NG-DO-UNRELATED-CHATS-001",
+        "NG-HO-AUTONOMOUS-AUTHORITY-001",
+        "NG-HO-HOSTED-DASHBOARD-001",
+        "NG-QC-AUTO-SEMANTIC-REUSE-001",
+        "NG-QC-BUG-FREE-001",
+        "NG-QC-SECOND-STATE-STORE-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "terminology": {
+      "added": [
+        "TERM-DO-OPERATOR-SNAPSHOT-001",
+        "TERM-DO-REVIEW-001",
+        "TERM-DO-RUN-001",
+        "TERM-DO-TASK-PLAN-001",
+        "TERM-DO-TASK-RECEIPT-001",
+        "TERM-DO-WORKTREE-LEASE-001"
+      ],
+      "changed": [],
+      "removed": []
+    },
+    "assumptions": {
+      "added": [
+        "ASM-DO-BOUNDARY-001",
+        "ASM-DO-DESKTOP-001",
+        "ASM-DO-OWNER-001",
+        "ASM-HO-DESKTOP-001",
+        "ASM-QC-HOST-001",
+        "ASM-QC-PROFILES-001"
+      ],
+      "changed": [],
+      "removed": []
+    }
+  }
+}

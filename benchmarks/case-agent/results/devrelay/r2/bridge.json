@@ -1,0 +1,26 @@
+{
+  "existing_30": "Premium",
+  "existing_12": "Choose an available duration.",
+  "pilot_12": {
+    "skill": "Math",
+    "evidence": [
+      "1",
+      "2"
+    ],
+    "case": "Numbers",
+    "minutes": 12,
+    "retest": 5,
+    "why": "Practice Math because you have fewer than two passes since your last miss."
+  },
+  "pilot_30": {
+    "skill": "Math",
+    "evidence": [
+      "1",
+      "2"
+    ],
+    "case": "Numbers",
+    "minutes": 30,
+    "retest": 5,
+    "why": "Practice Math because you have fewer than two passes since your last miss."
+  }
+}
