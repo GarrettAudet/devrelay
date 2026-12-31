@@ -44837,7 +44837,7 @@
       "path": "dogfood/v0.10-release-hardening/desktop-dogfood/external-project/package-lock.json",
       "role": "dogfood-evidence",
       "packaged": false,
-      "digest": "sha256:e82d617735d86a1afb4bcc398412044f2159e6fe728235dedf2e55ad6b118be7"
+      "digest": "sha256:e8bd2bb6c61ed983eddfdf1f2666223da28084b65a5b5aecc5c174119f7962a8"
     },
     {
       "path": "dogfood/v0.10-release-hardening/desktop-dogfood/external-project/package.json",
@@ -58349,7 +58349,7 @@
       "path": "dogfood/v0.11-module-quality/windows-e2e/external-project/package-lock.json",
       "role": "dogfood-evidence",
       "packaged": false,
-      "digest": "sha256:1b87e530c8d46a6383e2d2576e58273877ab3edb385e0ad9d46fb400515c8c40"
+      "digest": "sha256:dfc51d4a832bcc39297cb522f355bdb2848fe815836abe67b09a3ff9da18d6a3"
     },
     {
       "path": "dogfood/v0.11-module-quality/windows-e2e/external-project/package.json",
@@ -65225,13 +65225,13 @@
       "path": "package-lock.json",
       "role": "dependency-lock",
       "packaged": false,
-      "digest": "sha256:392dd3375def1f91c686a8f0a86a49ea2d99420da7726e7de2cd7f2e7092b5e1"
+      "digest": "sha256:baedd00ff0866737c1cd35633a7fac39455f45a4173bb74ed5d798fe5c91cc79"
     },
     {
       "path": "package.json",
       "role": "package-metadata",
       "packaged": true,
-      "digest": "sha256:9fd54b609e1a1f2c48a1e5c37796a6edf798acc10c287f105179b4997d5588d1"
+      "digest": "sha256:4f5ed31ecbbd930a9bc5bbb776ff4be8ba28a90ef86bd6e1b762eeebd58c9bff"
     },
     {
       "path": "packs/fixtures/web-service/index.mjs",
@@ -67895,7 +67895,7 @@
       "path": "scripts/release-tools.mjs",
       "role": "release-tooling",
       "packaged": false,
-      "digest": "sha256:783763c68bfc5d2a100c5d76174f9c8a4a976dde177099b40800cd5518995127"
+      "digest": "sha256:ad95981da79c5c4bfe544325fb5aef13ad0cbd809ded6df1fa08a214c0878707"
     },
     {
       "path": "scripts/replay-work-breakdown-r3.mjs",
@@ -69779,7 +69779,7 @@
       "path": "test/release-automation.test.mjs",
       "role": "verification",
       "packaged": false,
-      "digest": "sha256:219e09cfd401692106ae12657e313d5d89b7384304414904878c9723fb516e66"
+      "digest": "sha256:0d60ffdb2dbe186b95d0b678bec4275f09b5f5667879c711a98c839774546e42"
     },
     {
       "path": "test/release-catalog-portability.test.mjs",

@@ -31,6 +31,21 @@ test("every GitHub Action is bound to a recorded immutable commit", () => {
   assert.deepEqual([...seen].sort(), [...pins.keys()].sort());
 });
 
+test("all three npm projects lock the audited fast-uri version", () => {
+  const version = JSON.parse(text("package.json")).overrides["fast-uri"];
+  assert.equal(version, "3.1.9");
+  for (const path of [
+    "package-lock.json",
+    "dogfood/v0.10-release-hardening/desktop-dogfood/external-project/package-lock.json",
+    "dogfood/v0.11-module-quality/windows-e2e/external-project/package-lock.json",
+  ]) {
+    const packages = JSON.parse(text(path)).packages;
+    const installed = Object.keys(packages).filter(key => key.endsWith("node_modules/fast-uri"));
+    assert.ok(installed.length > 0, path);
+    for (const key of installed) assert.equal(packages[key].version, version, path);
+  }
+});
+
 test("automation has bounded permissions and never publishes to npm", () => {
   const all = workflows.map(text).join("\n");
   assert.doesNotMatch(all, /npm\s+publish/u);
@@ -41,10 +56,16 @@ test("automation has bounded permissions and never publishes to npm", () => {
   const release = text(".github/workflows/release.yml");
   const packageMetadata = JSON.parse(text("package.json"));
   const lockfile = JSON.parse(text("package-lock.json"));
-  assert.equal(packageMetadata.devDependencies["@cyclonedx/cyclonedx-npm"], "6.0.1");
-  assert.equal(
-    lockfile.packages[""].devDependencies["@cyclonedx/cyclonedx-npm"], "6.0.1",
-  );
+  // CycloneDX 7 requires explicit peers for the release job's JSON validation.
+  for (const [name, version] of Object.entries({
+    "@cyclonedx/cyclonedx-npm": "7.0.1",
+    "ajv-formats": "3.0.1",
+    "ajv-formats-draft2019": "1.6.1",
+  })) {
+    assert.equal(packageMetadata.devDependencies[name], version);
+    assert.equal(lockfile.packages[""].devDependencies[name], version);
+    assert.equal(lockfile.packages[`node_modules/${name}`].version, version);
+  }
   assert.match(release, /npm run release:check/u);
   assert.match(release, /PACKAGE_VERSION=.*package\.json.*version/u);
   assert.match(release, /EXPECTED_TAG="v\$\{PACKAGE_VERSION\}"/u);
