@@ -56,13 +56,30 @@ function assertJson(value, ancestors = new Set()) {
   ancestors.delete(value);
 }
 
-export function createLocalHostCheckpointStore({ storage, namespace } = {}) {
+const MiB = 1024 * 1024;
+
+export function createLocalHostCheckpointStore(options) {
+  return createStore(options, { entries: 8, entryBytes: 4 * MiB, totalBytes: 16 * MiB });
+}
+
+// A 5 MiB graph needs nearly 7 MiB in its base64 checkpoint. Only the graph
+// store needs room for its parents, receipts and results during lineage walks.
+export function createGraphCheckpointStore(options) {
+  return createStore(options, { entries: 32, entryBytes: 8 * MiB, totalBytes: 48 * MiB });
+}
+
+function createStore({ storage, namespace } = {}, limit) {
   text(namespace, "namespace");
   if (namespace.length > 256) fail("namespace exceeds the contract limit");
   for (const operation of ["readRun", "initializeRun", "putArtifact", "getArtifact"]) {
     if (typeof storage?.[operation] !== "function") fail("an explicitly opened LocalHostStorage is required");
   }
   const identity = (key) => `local-checkpoint:${canonicalJsonDigest({ namespace, key: text(key, "key") }).slice(7)}`;
+  // Cache decoding only, never storage or authority. Every hit follows current
+  // pointer validation and a raw storage reread/digest check. Values are deeply
+  // frozen; raw cache bytes remain private. Bound both count and retained bytes.
+  const decoded = new Map();
+  let decodedBytes = 0;
   const encode = (key, value) => {
     text(key, "key");
     assertJson(value);
@@ -89,6 +106,11 @@ export function createLocalHostCheckpointStore({ storage, namespace } = {}) {
       artifact.artifactId !== `LOCAL-CHECKPOINT-${artifact.digest?.slice(7)}`
     ) fail("checkpoint pointer identity or immutable state drifted", "DR4931");
     const bytes = storage.getArtifact(artifact);
+    const cached = decoded.get(runId);
+    if (cached && cached.bytes.equals(bytes)) {
+      decoded.delete(runId); decoded.set(runId, cached);
+      return { bytes: Buffer.from(bytes), value: cached.value };
+    }
     let envelope;
     try { envelope = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); }
     catch { fail("checkpoint bytes are not valid UTF-8 JSON", "DR4931"); }
@@ -96,7 +118,16 @@ export function createLocalHostCheckpointStore({ storage, namespace } = {}) {
       !validateEnvelope(envelope) || envelope.namespace !== namespace || envelope.key !== key ||
       !Buffer.from(canonicalJson(envelope), "utf8").equals(bytes)
     ) fail("checkpoint envelope identity or canonical bytes drifted", "DR4931");
-    return { bytes, value: immutable(envelope.value) };
+    const value = immutable(envelope.value);
+    if (cached) { decoded.delete(runId); decodedBytes -= cached.bytes.length; }
+    if (bytes.length <= limit.entryBytes) {
+      while (decoded.size >= limit.entries || decodedBytes + bytes.length > limit.totalBytes) {
+        const oldest = decoded.keys().next().value;
+        decodedBytes -= decoded.get(oldest).bytes.length; decoded.delete(oldest);
+      }
+      decoded.set(runId, { bytes: Buffer.from(bytes), value }); decodedBytes += bytes.length;
+    }
+    return { bytes, value };
   };
   const storeBytesIfAbsent = (key, bytes) => {
     const prior = read(key);

@@ -27,6 +27,7 @@ import {
   TRACEABILITY_VOCABULARY_V1_6,
   TRACEABILITY_VOCABULARY_V1_7,
   TRACEABILITY_VOCABULARY_V1_8,
+  TRACEABILITY_VOCABULARY_V1_9,
   assertTraceabilityVocabularyTransition,
   traceabilityContentDigest,
   traceabilityDiagnosticId,
@@ -1393,6 +1394,23 @@ function changeSummary(effective) {
 }
 
 
+// Only our own parsed, validated and deeply frozen snapshots qualify. A store
+// can return arbitrary objects, including frozen wrappers around mutable data.
+const snapshotDigests = new WeakMap();
+
+export function decodeGraphSnapshot(input) {
+  const bytes = Buffer.from(input);
+  let snapshot;
+  try {
+    snapshot = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  } catch (error) {
+    fail("TG_GRAPH_DECODE_FAILED", `invalid snapshot JSON: ${error.message}`);
+  }
+  validateTraceabilityGraphSnapshot(snapshot);
+  snapshotDigests.set(freezeDeep(snapshot), sha256Digest(bytes));
+  return snapshot;
+}
+
 function verifyGraphLoaded(entry, expectedRef, graphId, projectId, label) {
   requireRecord(entry, label);
   requireRecord(entry.ref, `${label}.ref`);
@@ -1409,26 +1427,28 @@ function verifyGraphLoaded(entry, expectedRef, graphId, projectId, label) {
     fail("TG_INVALID_STORE", `${label}.bytes must be raw bytes`);
   }
   const bytes = Buffer.from(entry.bytes);
-  if (sha256Digest(bytes) !== entry.ref.digest) {
+  const digest = sha256Digest(bytes);
+  if (digest !== entry.ref.digest) {
     fail("TG_GRAPH_DIGEST_MISMATCH", `${label} bytes do not match their ref`);
   }
-  let decoded;
-  try {
-    decoded = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
-  } catch (error) {
-    fail("TG_GRAPH_DECODE_FAILED", `${label} is not valid UTF-8 JSON: ${error.message}`);
+  const value = entry.value;
+  let decoded = value;
+  if (snapshotDigests.get(value) !== digest) {
+    try {
+      decoded = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    } catch (error) {
+      fail("TG_GRAPH_DECODE_FAILED", `${label} is not valid UTF-8 JSON: ${error.message}`);
+    }
+    if (value === undefined || canonicalJsonDigest(decoded) !== canonicalJsonDigest(value)) {
+      fail("TG_GRAPH_VALUE_MISMATCH", `${label} bytes and value differ`);
+    }
+    validateTraceabilityGraphSnapshot(decoded);
+    freezeDeep(decoded);
   }
-  if (
-    entry.value === undefined ||
-    canonicalJsonDigest(decoded) !== canonicalJsonDigest(entry.value)
-  ) {
-    fail("TG_GRAPH_VALUE_MISMATCH", `${label} bytes and value differ`);
-  }
-  validateTraceabilityGraphSnapshot(decoded);
   if (decoded.graphId !== graphId || decoded.projectId !== projectId) {
     fail("TG_GRAPH_IDENTITY_MISMATCH", `${label} belongs to a different graph or project`);
   }
-  return Object.freeze({ ref: immutableJson(entry.ref), bytes, value: immutableJson(decoded) });
+  return Object.freeze({ ref: immutableJson(entry.ref), bytes, value: decoded });
 }
 
 function verifyMergeResult(result, expectedUpdateRef, graphId, projectId, label) {
@@ -1772,6 +1792,9 @@ export function createTraceabilityGraphService({
     vocabulary.version === TRACEABILITY_VOCABULARY_V1_7.version &&
     vocabulary.contractDigest === TRACEABILITY_VOCABULARY_V1_7.contractDigest;
   const usesVocabularyV1_8 =
+    (vocabulary.id === TRACEABILITY_VOCABULARY_V1_9.id &&
+    vocabulary.version === TRACEABILITY_VOCABULARY_V1_9.version &&
+    vocabulary.contractDigest === TRACEABILITY_VOCABULARY_V1_9.contractDigest) ||
     vocabulary.id === TRACEABILITY_VOCABULARY_V1_8.id &&
     vocabulary.version === TRACEABILITY_VOCABULARY_V1_8.version &&
     vocabulary.contractDigest === TRACEABILITY_VOCABULARY_V1_8.contractDigest;

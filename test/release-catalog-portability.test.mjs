@@ -4,9 +4,25 @@ import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import test from "node:test";
 import {
+  compatibilityModules,
+  expectedPackagedPaths,
+  parseReleaseManifest,
   releaseManifestRelativePath,
   releaseRepositoryFiles,
 } from "../scripts/release-catalog.mjs";
+
+test("Desktop's assignment definition ships alongside the canonical assignment module", () => {
+  const desktopPath = "examples/modules/specialist-assignment-v3.module.json";
+  const packaged = expectedPackagedPaths(parseReleaseManifest());
+  assert.ok(packaged.includes("examples/modules/specialist-assignment.module.json"));
+  assert.ok(packaged.includes(desktopPath));
+  const definition = JSON.parse(readFileSync(desktopPath, "utf8"));
+  assert.deepEqual(compatibilityModules.find(({ definition }) => definition === desktopPath), {
+    id: definition.metadata.id,
+    version: definition.metadata.version,
+    definition: desktopPath,
+  });
+});
 
 test("release inventory excludes Git administration in directories and linked worktrees", () => {
   const files = releaseRepositoryFiles();

@@ -3,6 +3,10 @@
 DevRelay is a small deterministic runner for composable software-engineering
 Modules with a Core-owned lifecycle traceability sidecar.
 
+The [DevRelay North Star](docs/north-star.md) explains how we want to adapt
+the workflow to each feature, learn from approved feedback, and measure speed
+and quality against default Codex.
+
 ## Current status and pickup
 
 Use these documents in order when inspecting or resuming DevRelay:

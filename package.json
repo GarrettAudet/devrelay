@@ -157,6 +157,7 @@
     "examples/plugins/test-system-verifier.plugin.json",
     "examples/plugins/review-system-verifier.plugin.json",
     "examples/modules/specialist-assignment-v1.module.json",
+    "examples/modules/specialist-assignment-v3.module.json",
     "examples/plugins/a2a-profile-source-v1.plugin.json",
     "examples/plugins/native-specialist-ranker-v1.plugin.json",
     "bin/",

@@ -1,13 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { canonicalJson, canonicalJsonDigest, sha256Digest } from "./content-digest.mjs";
-import { createLocalHostCheckpointStore } from "./local-host-checkpoints.mjs";
+import { createGraphCheckpointStore } from "./local-host-checkpoints.mjs";
 import { compileArtifactSchema } from "./schema-validation.mjs";
+import { decodeGraphSnapshot } from "./traceability-graph.mjs";
 import {
   TRACEABILITY_GRAPH_SCHEMA, TRACEABILITY_GRAPH_MEDIA_TYPE,
   TRACEABILITY_UPDATE_SCHEMA, TRACEABILITY_UPDATE_MEDIA_TYPE,
   TRACEABILITY_RECEIPT_SCHEMA, TRACEABILITY_RECEIPT_MEDIA_TYPE,
-  validateTraceabilityGraphSnapshot, validateTraceabilityUpdate, validateTraceabilityMergeReceipt,
+  validateTraceabilityUpdate, validateTraceabilityMergeReceipt,
 } from "./traceability-artifact-validator.mjs";
 
 const schema = (name) => JSON.parse(readFileSync(new URL(`../contracts/${name}`, import.meta.url), "utf8"));
@@ -16,7 +17,7 @@ const validateHead = compileArtifactSchema(schema("local-host-traceability-head.
 const validateCommit = compileArtifactSchema(schema("local-host-traceability-commit.schema.json"), [resultSchema]);
 const validateRef = compileArtifactSchema({ $ref: `${resultSchema.$id}#/$defs/artifactRef` }, [resultSchema]);
 const artifactKinds = new Map([
-  [TRACEABILITY_GRAPH_SCHEMA, [TRACEABILITY_GRAPH_MEDIA_TYPE, validateTraceabilityGraphSnapshot]],
+  [TRACEABILITY_GRAPH_SCHEMA, [TRACEABILITY_GRAPH_MEDIA_TYPE]],
   [TRACEABILITY_UPDATE_SCHEMA, [TRACEABILITY_UPDATE_MEDIA_TYPE, validateTraceabilityUpdate]],
   [TRACEABILITY_RECEIPT_SCHEMA, [TRACEABILITY_RECEIPT_MEDIA_TYPE, validateTraceabilityMergeReceipt]],
 ]);
@@ -48,8 +49,12 @@ export function createLocalHostTraceabilityStore({ storage, namespace, graphId }
   }
   const identity = canonicalJsonDigest({ namespace, graphId }).slice(7);
   const runId = `local-traceability:${identity}`;
-  const checkpoints = createLocalHostCheckpointStore({ storage, namespace: `local-traceability/${identity}` });
+  const checkpoints = createGraphCheckpointStore({ storage, namespace: `local-traceability/${identity}` });
   const leaseOwner = `traceability-store:${randomUUID()}`;
+  // The bounded checkpoint cache returns the same deeply frozen object only
+  // after rereading identical bytes. Tie derived values to that lifetime.
+  const decoded = new WeakMap();
+  const checkedResults = new WeakMap();
   const assertGraph = (id) => { if (id !== graphId) fail("graph identity was substituted", "DR4941"); };
   const assertRef = (ref) => { if (!validateRef(ref)) fail("invalid artifact reference", "DR4941"); };
   const artifactKey = (ref) => {
@@ -58,22 +63,38 @@ export function createLocalHostTraceabilityStore({ storage, namespace, graphId }
   };
   const decode = (ref, bytes) => {
     assertRef(ref);
-    const contract = artifactKinds.get(ref.schema);
-    if (!contract || ref.mediaType !== contract[0] || sha256Digest(bytes) !== ref.digest) fail("artifact contract or raw digest drifted", "DR4941");
+    const [mediaType, validate] = artifactKinds.get(ref.schema) ?? [];
+    if (ref.mediaType !== mediaType || sha256Digest(bytes) !== ref.digest) fail("artifact contract or raw digest drifted", "DR4941");
     let value;
-    try { value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); }
-    catch { fail("artifact is not UTF-8 JSON", "DR4941"); }
-    contract[1](value);
+    try {
+      value = ref.schema === TRACEABILITY_GRAPH_SCHEMA
+        ? decodeGraphSnapshot(bytes)
+        : JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    } catch (error) {
+      if (error instanceof SyntaxError || error instanceof TypeError || error.code === "TG_GRAPH_DECODE_FAILED") {
+        fail("artifact is not UTF-8 JSON", "DR4941");
+      }
+      throw error;
+    }
+    if (validate) {
+      validate(value);
+      freeze(value);
+    }
     assertGraph(value.graphId);
-    return Object.freeze({ ref: clone(ref), bytes: Buffer.from(bytes), value: clone(value) });
+    return Object.freeze({ ref: clone(ref), bytes: Buffer.from(bytes), value });
   };
   const load = (ref) => {
     const entry = checkpoints.get(artifactKey(ref));
     if (!entry) fail("traceability artifact is unavailable", "TG_ARTIFACT_NOT_FOUND");
     if (Object.keys(entry).sort().join(",") !== "bytesBase64,ref" || !equal(entry.ref, ref) || typeof entry.bytesBase64 !== "string") fail("artifact identity was substituted", "DR4941");
-    const bytes = Buffer.from(entry.bytesBase64, "base64");
-    if (bytes.toString("base64") !== entry.bytesBase64) fail("artifact encoding drifted", "DR4941");
-    return decode(ref, bytes);
+    let artifact = decoded.get(entry);
+    if (!artifact) {
+      const bytes = Buffer.from(entry.bytesBase64, "base64");
+      if (bytes.toString("base64") !== entry.bytesBase64) fail("artifact encoding drifted", "DR4941");
+      artifact = decode(entry.ref, bytes);
+      decoded.set(entry, artifact);
+    }
+    return Object.freeze({ ...artifact, bytes: Buffer.from(artifact.bytes) });
   };
   const put = (entry) => {
     if (!Buffer.isBuffer(entry?.bytes) && !(entry?.bytes instanceof Uint8Array)) fail("artifact bytes are required");
@@ -97,18 +118,18 @@ export function createLocalHostTraceabilityStore({ storage, namespace, graphId }
     }
     return { run, head };
   };
-  const checkedResult = (result, updateRef, expectedHead) => {
+  const checkResult = (result, updateRef, expectedHead, priorSnapshot) => {
     if (!result || Object.keys(result).sort().join(",") !== "diagnostics,disposition,receipt,receiptRef,snapshot,snapshotRef") fail("invalid merge result", "DR4941");
     const snapshot = load(result.snapshotRef);
     const receipt = load(result.receiptRef);
     const update = load(updateRef);
     if (snapshot.ref.schema !== TRACEABILITY_GRAPH_SCHEMA || receipt.ref.schema !== TRACEABILITY_RECEIPT_SCHEMA || update.ref.schema !== TRACEABILITY_UPDATE_SCHEMA ||
-        !equal(snapshot.value, result.snapshot) || !equal(receipt.value, result.receipt) ||
+        (priorSnapshot !== snapshot.value && !equal(snapshot.value, result.snapshot)) || !equal(receipt.value, result.receipt) ||
         !equal(receipt.value.update, updateRef) || !equal(receipt.value.resultGraph, result.snapshotRef) ||
         !equal(receipt.value.previousGraph, expectedHead) || !equal(snapshot.value.parentGraph, expectedHead) ||
         !equal(snapshot.value.lastAppliedUpdate, updateRef) || result.disposition !== receipt.value.disposition ||
         !equal(result.diagnostics, receipt.value.diagnostics)) fail("merge result bindings drifted", "DR4941");
-    return clone(result);
+    return snapshot.value;
   };
   const committedResult = (row, currentVersion) => {
     const transition = row.transition;
@@ -116,10 +137,15 @@ export function createLocalHostTraceabilityStore({ storage, namespace, graphId }
         row.toVersion > currentVersion || row.fromVersion < 0 || !validateCommit(transition) || transition.id !== transition.updateRef.digest ||
         !equal(row.artifactRefs, []) || row.approvalRef !== null || row.checkpointRef !== null || row.graphRef !== null) fail("committed receipt journal drifted", "DR4941");
     const result = checkpoints.get(transition.resultKey);
-    if (!result || transition.resultKey !== `result:${canonicalJsonDigest(result)}` || result.snapshot?.revision !== row.toVersion) fail("committed result checkpoint drifted", "DR4941");
+    if (result?.snapshot?.revision !== row.toVersion) fail("committed result checkpoint drifted", "DR4941");
+    const cached = checkedResults.get(result);
+    const key = cached?.key ?? `result:${canonicalJsonDigest(result)}`;
+    if (transition.resultKey !== key) fail("committed result checkpoint drifted", "DR4941");
     const previous = load(transition.expectedHead);
     if (previous.ref.schema !== TRACEABILITY_GRAPH_SCHEMA || previous.value.revision !== row.fromVersion) fail("committed parent version drifted", "DR4941");
-    return checkedResult(result, transition.updateRef, transition.expectedHead);
+    const snapshot = checkResult(result, transition.updateRef, transition.expectedHead, cached?.snapshot);
+    checkedResults.set(result, { key, snapshot });
+    return result;
   };
   const receipt = (updateRef) => {
     assertRef(updateRef);
@@ -131,7 +157,7 @@ export function createLocalHostTraceabilityStore({ storage, namespace, graphId }
     if (rows.length !== 1) fail("duplicate committed update identity", "DR4941");
     const result = committedResult(rows[0], current.run.version);
     if (!equal(result.receipt.update, updateRef)) fail("committed update reference was substituted", "DR4941");
-    return result;
+    return clone(result);
   };
   const store = {
     initialize(id, entry) {
@@ -174,7 +200,8 @@ export function createLocalHostTraceabilityStore({ storage, namespace, graphId }
       if (!current || !equal(current.head.ref, expectedHead)) return undefined;
       if (!Array.isArray(artifacts)) fail("commit artifacts must be an array");
       for (const entry of artifacts) put(entry);
-      const checked = checkedResult(result, updateRef, expectedHead);
+      checkResult(result, updateRef, expectedHead);
+      const checked = clone(result);
       if (checked.snapshot.revision !== current.run.version + 1) fail("merge revision is not the next version", "DR4941");
       const resultKey = `result:${canonicalJsonDigest(checked)}`;
       checkpoints.put(resultKey, checked);

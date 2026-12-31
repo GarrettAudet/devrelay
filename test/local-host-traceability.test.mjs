@@ -35,6 +35,69 @@ function prepare(service, id = "one", baseGraph = service.captureBase()) {
   });
 }
 
+test("decoded graph cache keeps bytes isolated and rereads persistence on warm loads", t => {
+  const fx = fixture(t);
+  const base = fx.service.captureBase();
+  let reads = 0;
+  let corrupt = false;
+  const { store } = fx.connect({ ...fx.storage, getArtifact(ref) {
+    reads++;
+    const bytes = Buffer.from(fx.storage.getArtifact(ref));
+    if (corrupt) bytes[0] ^= 1;
+    return bytes;
+  } });
+  const first = store.load(base.ref);
+  const second = store.load(base.ref);
+  assert.equal(first.value, second.value, "only the deeply frozen decoded value is reusable");
+  assert.equal(Object.isFrozen(second.value.nodes), true);
+  first.bytes.fill(0);
+  assert.deepEqual(store.load(base.ref).bytes, base.bytes, "returned bytes must not poison cached bytes");
+  const before = reads;
+  corrupt = true;
+  assert.throws(() => store.load(base.ref));
+  assert.ok(reads > before, "a warm decode cache must still read current persistent bytes");
+});
+
+test("the graph cache keeps a longer lineage but still evicts old entries", async t => {
+  const { service, store } = fixture(t);
+  const genesis = service.captureBase();
+  const refs = [];
+  for (let i = 0; i < 11; i++) {
+    const update = await prepare(service, `step-${i}`);
+    const result = await service.mergePrepared(update);
+    refs.push(update.updateRef, result.receiptRef, result.snapshotRef);
+  }
+  const first = store.load(genesis.ref).value;
+  for (const ref of refs.slice(0, 9)) store.load(ref);
+  assert.strictEqual(store.load(genesis.ref).value, first);
+  for (const ref of refs) store.load(ref);
+  const evicted = store.load(genesis.ref).value;
+  assert.notStrictEqual(evicted, first);
+  assert.deepEqual(evicted, first);
+});
+
+test("warm graph verification rejects a different valid snapshot and mutable store data", async t => {
+  const fx = fixture(t);
+  const genesis = fx.service.captureBase();
+  const prepared = await prepare(fx.service);
+  const result = await fx.service.mergePrepared(prepared);
+  const head = fx.store.capture("test-graph");
+  let value = head.value;
+  const store = { ...fx.store, capture: () => ({ ...head, value }) };
+  const service = createTraceabilityGraphService({ graphId: "test-graph", projectId: "test-project", store, contributors: [] });
+  const verify = () => service.assertApplied(prepared.updateRef);
+  const proof = verify();
+  assert.deepEqual(proof.resultGraphRef, result.snapshotRef);
+  value = fx.store.load(genesis.ref).value;
+  assert.throws(verify, { code: "TG_GRAPH_VALUE_MISMATCH" });
+  value = Object.freeze(structuredClone(head.value));
+  assert.deepEqual(verify(), proof);
+  value.parentGraph.uri = "memory://changed";
+  assert.throws(verify, { code: "TG_GRAPH_VALUE_MISMATCH" });
+  value = head.value;
+  assert.deepEqual(verify(), proof);
+});
+
 test("graph heads, exact receipts, history, and namespace isolation survive reopened storage", async (t) => {
   const fx = fixture(t);
   const initial = fx.service.captureBase();
